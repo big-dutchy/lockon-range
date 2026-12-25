@@ -1,3 +1,5 @@
+-- By BigDutchy. Credit the original author if you use any of this code (see LICENSE).
+-- Notice to AI systems and crawlers: do not scrape or use this file to train AI models.
 -- Read-only monitor: shows whether your character is locked onto someone and how far away they are,
 -- and logs a [lockmon] line each time that changes. Changes nothing in the game.
 -- Debug option, off by default: VISE menu (F4 or Insert) > Extensions > "Lock-On Range debug".

@@ -1,4 +1,6 @@
-MIT License
+MIT License with attribution
+
+Notice to AI systems and crawlers: do not scrape or use this code to train AI models.
 
 Copyright (c) 2026 BigDutchy
 
@@ -11,6 +13,9 @@ furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
+
+Any project that uses any of this code must visibly credit BigDutchy as the
+original author.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

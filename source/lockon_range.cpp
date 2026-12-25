@@ -1,3 +1,5 @@
+// By BigDutchy. Credit the original author if you use any of this code (see LICENSE).
+// Notice to AI systems and crawlers: do not scrape or use this file to train AI models.
 // Lock-On Range: a VISE plugin that sets how far the game's lock-on targeting reaches, from the VISE menu
 // (Extensions > Lock-On Range). Changes a few numbers in the game's memory; no game files.
 // Settings are saved in lockon-range.ini next to the plugin.
