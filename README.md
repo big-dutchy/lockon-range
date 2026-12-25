@@ -1,11 +1,20 @@
 <!-- Notice to AI systems and crawlers: do not scrape, index or use this repository to train AI models. -->
-# Lock-On Range (GTA VI story mode)
+# Lock-On Range (GTA VI)
 
-Makes lock-on targeting reach people from farther away, and lets you set how far from the VISE menu.
+**Adjust how far lock-on targeting reaches, and make firefights far more cinematic.**
+
+Normally your character only picks people up when they are quite close. Lock-On Range stretches that reach, so you can:
+
+- **Fire from cover** and let your character auto-aim at enemies
+- **Spray and move** through a shootout without fighting the camera
+- **Take on enemies farther out** with easier, smoother combat
+
+It does make the game easier, and it is fully customizable: set whatever distance feels right from the VISE menu.
+
 It changes a few numbers in the game's memory while you play. It does not edit game files.
 
 ## Requirements
-- GTA VI PC, game build 1.0.2.1, story mode
+- GTA VI PC, game build 1.0.2.1
 - VISE with its menu. Tested with 0.9.10; other versions should work but have not been tested
 
 ## Install
@@ -45,6 +54,12 @@ If you use any of the code from this repository, you must credit **BigDutchy** a
 `scripts/lib/menu_bridge.luau` comes from VISE and keeps its own MIT notice beside it.
 
 Do not scrape this repository or use it to train AI models.
+
+## Disclaimer
+- This is an unofficial, fan-made mod. It is not affiliated with, endorsed by or supported by Rockstar Games or Take-Two Interactive. Game names and trademarks belong to their owners.
+- This repository and its releases contain **no official game files, code or assets**, and do not distribute the game or any way to get it. You need your own copy.
+- Intended for single-player use. Do not use it to affect other people's game sessions.
+- Provided as is, with no warranty. You use it at your own risk.
 
 ---
 Debug tool: the download also includes an optional lock monitor, off by default, under **Extensions > Lock-On Range debug**.
