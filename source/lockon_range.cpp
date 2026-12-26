@@ -30,10 +30,11 @@ constexpr Field kFreeAim = {0x34, 7.5f};
 constexpr Field kAimed[] = {{0x10C, 6.f}, {0x268, 6.f}, {0x534, 6.f}};
 
 // Weapon records (build 1.0.2.1): catalog -> item -> weapon info (+0x28) -> accuracy block (+0x68).
-// Spread is the float at +0x24 of that block. Both objects are checked by their type before any write.
+// In that block +0x24 is the spread and +0x50 the most that recoil can add to it while firing.
+// Both objects are checked by their type before any write.
 constexpr uint64_t kWeaponCatalog = 0x0A922FC0, kItemDb = 0x0AB83EC0;
 constexpr uint64_t kInfoType = 0x63E5D10, kAccuracyType = 0x6396510;
-constexpr uint32_t kSpreadOffset = 0x24;
+constexpr uint32_t kAccuracyOffsets[] = {0x24, 0x50};
 
 struct Preset { float free_aim, aimed; int spread; };
 constexpr const char* kPresetNames[] = {"Game default", "Slightly tweaked", "Recommended", "Enhanced", "Custom"};
@@ -74,7 +75,7 @@ uint64_t g_preset_row = 0, g_free_row = 0, g_aimed_row = 0, g_spread_row = 0;
 char g_ini[MAX_PATH] = {};
 std::atomic<bool> g_enabled{true}, g_dirty{false}, g_sync{false};
 std::atomic<int> g_spread{100}; // percent of the game's own spread
-// Accuracy blocks already seen: the game's value and the one last written.
+// Values already seen, by address: the game's own and the one last written.
 struct Spread { float stock, written; };
 std::unordered_map<uint64_t, Spread> g_blocks;
 std::atomic<float> g_free_aim{30.f}, g_aimed{6.f};
@@ -154,7 +155,7 @@ bool attach_menu() {
                         g_free_aim, 5.f, 40.f, 0.5f, &on_free_aim, nullptr, &g_free_row);
     ext->register_float(kPage, "Aiming lock-on", "Lock-on while holding aim. Game default 6",
                         g_aimed, 6.f, 40.f, 1.f, &on_aimed, nullptr, &g_aimed_row);
-    ext->register_int(kPage, "Bullet spread %", "100 is the game's own spread. Lower is tighter. Affects enemies too",
+    ext->register_int(kPage, "Spread and recoil %", "100 is the game's own. Lower is steadier. Affects enemies too",
                       g_spread, 0, 100, 5, &on_spread, nullptr, &g_spread_row);
     ext->register_info(kPage, "Status", "Waiting for the game", &g_status);
     g_menu = ext;
@@ -195,7 +196,7 @@ template <typename T> bool peek(uint64_t address, T& out) {
     }
 }
 
-// Scales every weapon's spread from the game's own value. Returns how many weapon types were recognised.
+// Scales every weapon's spread and recoil build-up from the game's own values. Returns how many weapon types were recognised.
 size_t apply_spread(uint64_t base, float factor) {
     uint64_t catalog = 0, db = 0, offsets = 0;
     uint32_t count = 0;
@@ -205,18 +206,22 @@ size_t apply_spread(uint64_t base, float factor) {
     for (uint32_t i = 0; i < (count & 0xFFFF); ++i) {
         uint32_t offset = 0;
         uint64_t info = 0, block = 0, type = 0;
-        float value = 0.f;
         if (!peek(offsets + i * 4ull, offset) || !offset) continue;
         if (!peek(db + offset + 0x28, info) || !peek(info, type) || type != base + kInfoType) continue;
         if (!peek(info + 0x68, block) || !peek(block, type) || type != base + kAccuracyType) continue;
-        if (!peek(block + kSpreadOffset, value) || !(value >= 0.f && value <= 100.f)) continue;
-        auto [entry, added] = g_blocks.try_emplace(block, Spread{value, value});
-        Spread& spread = entry->second;
-        if (!added && value != spread.written) spread.stock = value; // the game reloaded it
-        const float wanted = spread.stock * factor;
-        if (value != wanted && !put(reinterpret_cast<float*>(block), kSpreadOffset, wanted)) continue;
-        spread.written = wanted;
-        ++found;
+        bool done = false;
+        for (const uint32_t at : kAccuracyOffsets) {
+            float value = 0.f;
+            if (!peek(block + at, value) || !(value >= 0.f && value <= 100.f)) continue;
+            auto [entry, added] = g_blocks.try_emplace(block + at, Spread{value, value});
+            Spread& seen = entry->second;
+            if (!added && value != seen.written) seen.stock = value; // the game reloaded it
+            const float wanted = seen.stock * factor;
+            if (value != wanted && !put(reinterpret_cast<float*>(block), at, wanted)) continue;
+            seen.written = wanted;
+            done = true;
+        }
+        found += done;
     }
     return found;
 }
@@ -279,6 +284,8 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info) {
     const DWORD length = GetModuleFileNameA(self, g_ini, MAX_PATH);
     char* dot = length && length < MAX_PATH - 4 ? std::strrchr(g_ini, '.') : nullptr;
     if (dot) std::strcpy(dot, ".ini");
+    // VISE can run a copy of the plugin from plugins\.vise-hot: keep the settings beside the real one.
+    if (char* hot = std::strstr(g_ini, "\\.vise-hot\\")) std::strcpy(hot, "\\lockon-range.ini");
     g_enabled = read_ini("enabled", 1.f, 0.f, 1.f) != 0.f;
     g_free_aim = read_ini("free_aim", 30.f, 5.f, 40.f);
     g_aimed = read_ini("aimed", 6.f, 6.f, 40.f);
