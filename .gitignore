@@ -1,2 +1,4 @@
 dist/
+build/
+.sdk/
 LISTING.md

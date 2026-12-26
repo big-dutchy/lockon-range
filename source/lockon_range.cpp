@@ -40,6 +40,7 @@ struct Preset { float free_aim, aimed; int spread; };
 constexpr const char* kPresetNames[] = {"Game default", "Slightly tweaked", "Recommended", "Enhanced", "Custom"};
 constexpr Preset kPresets[] = {{7.5f, 6.f, 100}, {18.f, 6.f, 85}, {30.f, 6.f, 100}, {40.f, 6.f, 60}};
 constexpr int kCustom = 4;
+constexpr Preset kDefaults = kPresets[2]; // Recommended
 
 // The first members of vise-menu's extension table (ABI 1.2), in its order.
 struct MenuExt {
@@ -74,11 +75,11 @@ uint64_t g_submenu = 0, g_status = 0;
 uint64_t g_preset_row = 0, g_free_row = 0, g_aimed_row = 0, g_spread_row = 0;
 char g_ini[MAX_PATH] = {};
 std::atomic<bool> g_enabled{true}, g_dirty{false}, g_sync{false};
-std::atomic<int> g_spread{100}; // percent of the game's own spread
+std::atomic<int> g_spread{kDefaults.spread}; // percent of the game's own spread
 // Values already seen, by address: the game's own and the one last written.
 struct Spread { float stock, written; };
 std::unordered_map<uint64_t, Spread> g_blocks;
-std::atomic<float> g_free_aim{30.f}, g_aimed{6.f};
+std::atomic<float> g_free_aim{kDefaults.free_aim}, g_aimed{kDefaults.aimed};
 double g_wait = 0.0, g_menu_wait = 0.0;
 const char* g_last_status = "";
 
@@ -287,9 +288,9 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info) {
     // VISE can run a copy of the plugin from plugins\.vise-hot: keep the settings beside the real one.
     if (char* hot = std::strstr(g_ini, "\\.vise-hot\\")) std::strcpy(hot, "\\lockon-range.ini");
     g_enabled = read_ini("enabled", 1.f, 0.f, 1.f) != 0.f;
-    g_free_aim = read_ini("free_aim", 30.f, 5.f, 40.f);
-    g_aimed = read_ini("aimed", 6.f, 6.f, 40.f);
-    g_spread = static_cast<int>(read_ini("spread", 100.f, 0.f, 100.f));
+    g_free_aim = read_ini("free_aim", kDefaults.free_aim, 5.f, 40.f);
+    g_aimed = read_ini("aimed", kDefaults.aimed, 6.f, 40.f);
+    g_spread = static_cast<int>(read_ini("spread", static_cast<float>(kDefaults.spread), 0.f, 100.f));
 
     const vise_status_t registered = host->register_tick(host->ctx, &on_tick, nullptr, &g_tick);
     if (registered != VISE_OK) return registered;
