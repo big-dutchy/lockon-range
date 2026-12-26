@@ -31,10 +31,22 @@ Open the VISE menu (F4 or Insert), then **Extensions**, then **Lock-On Range**.
 
 | Setting | What it does | Starts at | Game's own value |
 |---|---|---|---|
+| Preset | Sets the three values below at once | | |
 | Enabled | Off puts the game's own values back | On | |
 | Free aim lock-on | Lock-on while shooting without aiming (5 to 40) | 30 | 7.5 |
 | Aiming lock-on | Lock-on while holding aim (6 to 40) | 6 | 6 |
+| Bullet spread % | How much shots scatter. Lower is tighter (0 to 100) | 100 | 100 |
 | Status | `Applied` means it is working | | |
+
+### Presets
+| Preset | Free aim | Aiming | Bullet spread |
+|---|---|---|---|
+| Game default | 7.5 | 6 | 100% |
+| Slightly tweaked | 18 | 6 | 85% |
+| Recommended (starting values) | 30 | 6 | 100% |
+| Enhanced | 40 | 6 | 60% |
+
+Changing any value yourself shows the preset as **Custom**. Bullet spread applies to the weapon itself, so **enemies using the same guns get tighter too**.
 
 The numbers are **not exact metres**. In testing, the game's 7.5 locked at roughly 5 to 6 m. Set it by feel.
 Settings are saved to `plugins\lockon-range.ini` once you change one.
