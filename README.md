@@ -5,6 +5,8 @@
 
 ![Lock-On Range in action](https://codeberg.org/bigdutchy/lockon-range/raw/branch/main/demo.gif)
 
+![More Lock-On Range gameplay](https://codeberg.org/bigdutchy/lockon-range/raw/branch/main/demo2.gif)
+
 Normally your character only picks people up when they are quite close. Lock-On Range stretches that reach, so you can:
 
 - **Fire from cover** and let your character auto-aim at enemies
