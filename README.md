@@ -3,6 +3,10 @@
 
 **Adjust how far lock-on targeting reaches, and make firefights far more cinematic.**
 
+![Lock-On Range in action](demo.webp)
+
+![More Lock-On Range gameplay](demo2.webp)
+
 Normally your character only picks people up when they are quite close. Lock-On Range stretches that reach, so you can:
 
 - **Fire from cover** and let your character auto-aim at enemies
