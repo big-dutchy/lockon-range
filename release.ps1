@@ -42,7 +42,6 @@ $archive = [System.IO.Compression.ZipFile]::Open($zip, 'Create')
 try {
     $files = @{
         'plugins/lockon-range.asi' = 'build\lockon-range.asi'
-        'scripts/lock_monitor.luau' = 'scripts\lock_monitor.luau'
         'README.md' = 'README.md'
         'LICENSE' = 'LICENSE'
     }

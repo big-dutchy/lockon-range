@@ -19,7 +19,7 @@
 
 namespace {
 
-constexpr const char* kVersion = "1.3.0";
+constexpr const char* kVersion = "1.3.1";
 constexpr const char* kPage = "lockon_range";
 constexpr uint64_t kTuningPointer = 0x87662B0; // targeting settings block, build 1.0.2.1
 
@@ -37,10 +37,10 @@ constexpr uint64_t kInfoType = 0x63E5D10, kAccuracyType = 0x6396510;
 constexpr uint32_t kAccuracyOffsets[] = {0x24, 0x50};
 
 struct Preset { float free_aim, aimed; int spread; };
-constexpr const char* kPresetNames[] = {"Game default", "Slightly tweaked", "Recommended", "Enhanced", "Custom"};
-constexpr Preset kPresets[] = {{7.5f, 6.f, 100}, {18.f, 6.f, 85}, {30.f, 6.f, 100}, {40.f, 6.f, 60}};
+constexpr const char* kPresetNames[] = {"Recommended", "Game default", "Slightly tweaked", "Enhanced", "Custom"};
+constexpr Preset kPresets[] = {{30.f, 6.f, 100}, {7.5f, 6.f, 100}, {18.f, 6.f, 85}, {40.f, 6.f, 60}};
 constexpr int kCustom = 4;
-constexpr Preset kDefaults = kPresets[2]; // Recommended
+constexpr Preset kDefaults = kPresets[0]; // Recommended
 
 // The first members of vise-menu's extension table (ABI 1.2), in its order.
 struct MenuExt {
@@ -294,7 +294,7 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info) {
 
     const vise_status_t registered = host->register_tick(host->ctx, &on_tick, nullptr, &g_tick);
     if (registered != VISE_OK) return registered;
-    log_line("loaded 1.3.0");
+    log_line("loaded 1.3.1");
     return VISE_OK;
 }
 

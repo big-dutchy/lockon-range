@@ -14,7 +14,7 @@ Fire from cover, let your character auto-aim at enemies farther out, and steady 
 
 ## Install
 1. Download the latest release from this repository's Releases.
-2. Copy its `plugins` and `scripts` folders into your game folder.
+2. Copy its `plugins` folder into your game folder.
 3. Start (or restart) the game.
 
 ## Settings
@@ -31,22 +31,16 @@ Open the VISE menu (F4 or Insert), then **Extensions > Lock-On Range**.
 
 | Preset | Free aim | Aiming | Spread and recoil |
 |---|---|---|---|
+| **Recommended** (default) | 30 | 6 | 100% |
 | Game default | 7.5 | 6 | 100% |
 | Slightly tweaked | 18 | 6 | 85% |
-| **Recommended** (default) | 30 | 6 | 100% |
 | Enhanced | 40 | 6 | 60% |
 
 Distances are not exact metres, so set them by feel. Enemies using the same guns get the same spread and recoil.
 
-An optional debug overlay, off by default, is under **Extensions > Lock-On Range debug**.
-
 ## Uninstall
-Delete `plugins\lockon-range.asi`, `plugins\lockon-range.ini` and `scripts\lock_monitor.luau`.
-Do the same with the `.asi` if the game ever crashes on start.
-
-## Making a release
-`.\release.ps1` builds the plugin and the download zip into `dist\`. It needs Git and the Visual Studio C++ build tools.
-To publish as well, set `CODEBERG_TOKEN` to a Codeberg access token (repository read and write) and run `.\release.ps1 -Publish`.
+Delete `plugins\lockon-range.asi` and `plugins\lockon-range.ini`.
+If the game ever crashes on start, delete them too.
 
 ## Disclaimer
 Unofficial fan-made mod, not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. It contains **no official game files**, and you need your own copy of the game. For single-player use, at your own risk.
